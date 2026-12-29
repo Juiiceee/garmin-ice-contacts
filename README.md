@@ -1,27 +1,77 @@
+<div align="center">
+
+<img src="store/images/icon-500.png" width="110" alt="ICE Numbers icon">
+
 # ICE Numbers
 
-App Garmin Connect IQ qui affiche les numéros de tes contacts d'urgence sur la montre, sans téléphone ni Internet.
+**Your emergency contacts' phone numbers, on your Garmin watch. No phone or internet needed.**
 
-- Jusqu'à 5 contacts, avec une couleur et une initiale chacun
-- QR code pour appeler le numéro depuis un téléphone
-- Fiche médicale : groupe sanguin, allergies, traitements
-- Numéros de secours : 112, 15, 17, 18, 114
-- Ajout, modification et suppression directement sur la montre, avec un pavé numérique
-- Français et anglais
+[Video](store/demo.mp4) · [Features](#features) · [Build](#build) · [Privacy](store/privacy-policy.md) · [Français](#français)
 
-Testée dans le simulateur pour la Forerunner 165 Music.
+[![ICE Numbers demo](store/images/demo.gif)](store/demo.mp4)
 
-## Compiler
+</div>
 
-Il faut Java 17, le SDK Connect IQ, les fichiers de la montre (SDK Manager) et une clé de développeur.
+## Why
+
+My Garmin showed the names of my emergency contacts, but not their numbers. If your phone is dead or lost, the number is what you need.
+
+## Screenshots
+
+| Contacts | Full number | QR code | Keypad | Medical info |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="store/images/ice-1-list.png" width="150" alt="Contact list"> | <img src="store/images/ice-2-contact.png" width="150" alt="Contact page with the full number"> | <img src="store/images/ice-3-qr.png" width="150" alt="QR code"> | <img src="store/images/ice-4-keypad.png" width="150" alt="Number keypad"> | <img src="store/images/ice-5-medical.png" width="150" alt="Allergies page"> |
+
+All names and numbers shown are fictional.
+
+## Features
+
+- Up to 5 contacts, with their full number
+- Add, edit and delete contacts on the watch
+- QR code: scan it with a phone to call the contact
+- Medical info: blood type, allergies, medication
+- Emergency numbers: 112 (European Union), plus 15, 17, 18 and 114 when the watch is in French
+- French on a French watch, English on any other
+- No permissions, no tracking, no ads
+
+Contacts saved in Garmin Connect cannot be read by the app: enter yours once in ICE Numbers.
+
+> [!IMPORTANT]
+> The app does not place calls or alert emergency services, and it is not a medical device. Anyone who opens it on your watch can read what you entered.
+
+## Compatibility
+
+Builds for 76 watches, including recent Forerunner, fēnix, epix, Venu, vívoactive and Instinct models. The full list is in [`manifest.xml`](manifest.xml).
+
+The main screens were checked in the simulator on the Forerunner 165 Music, Forerunner 255S Music, Venu 3, Venu Sq 2 and Instinct E 40 mm. The other models compile, but have not been tested one by one. If something looks wrong on yours, [open an issue](https://github.com/Juiiceee/garmin-ice-contacts/issues).
+
+## Install
+
+Coming soon to the Connect IQ Store. Until then, build it yourself.
+
+## Build
+
+You need Java 17, the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/), your watch's device files (from the SDK Manager) and a developer key.
 
 ```sh
 monkeyc -f monkey.jungle -d fr165m -r -o bin/contacts.prg -y developer_key.der
 ```
 
-Copie ensuite `bin/contacts.prg` dans `GARMIN/Apps` sur la montre.
+Replace `fr165m` with your watch's ID from `manifest.xml`, then copy `bin/contacts.prg` to `GARMIN/Apps` on the watch.
 
-## Préremplir ses contacts
+**Prefill your contacts (optional):** copy `resources/properties/properties.xml` into a `personal/` folder, fill it in, and build with `-f personal.jungle`. Git ignores `personal/`, so your numbers stay on your computer.
 
-Copie `resources/properties/properties.xml` dans `personal/`, remplis-le, puis compile avec `-f personal.jungle`.
-Le dossier `personal/` est ignoré par Git.
+## Français
+
+**Les numéros de tes contacts d'urgence sur ta montre Garmin, sans téléphone ni Internet.**
+
+- Jusqu'à 5 contacts, à ajouter, modifier et supprimer sur la montre
+- QR code à scanner avec un téléphone pour appeler
+- Fiche médicale : groupe sanguin, allergies, traitements
+- Numéros de secours : 112, 15, 17, 18 et 114
+
+L'app ne passe pas d'appel, n'alerte pas les secours et n'est pas un dispositif médical. Voir la [politique de confidentialité](store/privacy-policy.md).
+
+---
+
+Independent project, not affiliated with or endorsed by Garmin.
