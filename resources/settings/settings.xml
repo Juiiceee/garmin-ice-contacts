@@ -1,0 +1,32 @@
+<settings>
+    <setting propertyKey="@Properties.name1" title="@Strings.Name1">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.phone1" title="@Strings.Phone1">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.name2" title="@Strings.Name2">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.phone2" title="@Strings.Phone2">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.name3" title="@Strings.Name3">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.phone3" title="@Strings.Phone3">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.name4" title="@Strings.Name4">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.phone4" title="@Strings.Phone4">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.name5" title="@Strings.Name5">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.phone5" title="@Strings.Phone5">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+</settings>

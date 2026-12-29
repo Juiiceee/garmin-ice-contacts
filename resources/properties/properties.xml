@@ -1,0 +1,13 @@
+<!-- Keep these empty: personal numbers go in personal/properties.xml (ignored by git). -->
+<properties>
+    <property id="name1" type="string"></property>
+    <property id="phone1" type="string"></property>
+    <property id="name2" type="string"></property>
+    <property id="phone2" type="string"></property>
+    <property id="name3" type="string"></property>
+    <property id="phone3" type="string"></property>
+    <property id="name4" type="string"></property>
+    <property id="phone4" type="string"></property>
+    <property id="name5" type="string"></property>
+    <property id="phone5" type="string"></property>
+</properties>

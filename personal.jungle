@@ -1,0 +1,3 @@
+# Same app, prefilled with the contacts in personal/properties.xml
+project.manifest = manifest.xml
+base.resourcePath = resources/drawables;resources/strings;resources/settings;personal

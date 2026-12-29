@@ -1,0 +1,22 @@
+<strings>
+    <string id="AppName">ICE Numbers</string>
+    <string id="Name1">Contact 1 - name</string>
+    <string id="Phone1">Contact 1 - number</string>
+    <string id="Name2">Contact 2 - name</string>
+    <string id="Phone2">Contact 2 - number</string>
+    <string id="Name3">Contact 3 - name</string>
+    <string id="Phone3">Contact 3 - number</string>
+    <string id="Name4">Contact 4 - name</string>
+    <string id="Phone4">Contact 4 - number</string>
+    <string id="Name5">Contact 5 - name</string>
+    <string id="Phone5">Contact 5 - number</string>
+    <string id="Add">+ Add</string>
+    <string id="Edit">Edit</string>
+    <string id="EditHint">Press to edit</string>
+    <string id="Name">Name</string>
+    <string id="Phone">Number</string>
+    <string id="Delete">Delete</string>
+    <string id="DeleteConfirm">Delete?</string>
+    <string id="No">No</string>
+    <string id="Yes">Yes</string>
+</strings>

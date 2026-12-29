@@ -1,0 +1,22 @@
+<strings>
+    <string id="AppName">Numéros urgence</string>
+    <string id="Name1">Contact 1 - nom</string>
+    <string id="Phone1">Contact 1 - numéro</string>
+    <string id="Name2">Contact 2 - nom</string>
+    <string id="Phone2">Contact 2 - numéro</string>
+    <string id="Name3">Contact 3 - nom</string>
+    <string id="Phone3">Contact 3 - numéro</string>
+    <string id="Name4">Contact 4 - nom</string>
+    <string id="Phone4">Contact 4 - numéro</string>
+    <string id="Name5">Contact 5 - nom</string>
+    <string id="Phone5">Contact 5 - numéro</string>
+    <string id="Add">+ Ajouter</string>
+    <string id="Edit">Modifier</string>
+    <string id="EditHint">Appuyer pour modifier</string>
+    <string id="Name">Nom</string>
+    <string id="Phone">Numéro</string>
+    <string id="Delete">Supprimer</string>
+    <string id="DeleteConfirm">Supprimer ?</string>
+    <string id="No">Non</string>
+    <string id="Yes">Oui</string>
+</strings>
