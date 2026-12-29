@@ -35,3 +35,8 @@ Les contacts enregistrés dans Garmin Connect ne sont pas accessibles aux apps :
 Toute personne qui ouvre l'app sur ta montre peut lire ce que tu y as saisi. L'app ne passe pas d'appel, n'alerte pas les secours et n'est pas un dispositif médical.
 
 Tes données : l'app n'a aucune autorisation et n'envoie rien sur Internet. Si tu modifies les réglages depuis ton téléphone, ils passent par l'app Connect IQ de Garmin.
+
+## Notes de version / What's new (1.0.0)
+
+- EN: First release.
+- FR : Première version.
