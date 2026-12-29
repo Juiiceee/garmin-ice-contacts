@@ -74,4 +74,6 @@ L'app ne passe pas d'appel, n'alerte pas les secours et n'est pas un dispositif 
 
 ---
 
+Released under the [MIT License](LICENSE).
+
 Independent project, not affiliated with or endorsed by Garmin.
