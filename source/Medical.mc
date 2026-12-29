@@ -20,14 +20,14 @@ class MedicalView extends WatchUi.View {
         var h = dc.getHeight();
         var titles = [Rez.Strings.Blood, Rez.Strings.Allergies, Rez.Strings.Treatment];
         var value = getField(MEDICAL_KEYS[_page]);
-        drawBadge(dc, x, h * 0.13, h * 0.07, null, Graphics.COLOR_RED, Graphics.FONT_XTINY);
+        drawBadge(dc, w * TOP_X, h * 0.13, h * 0.07, null, Graphics.COLOR_RED, Graphics.FONT_XTINY);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, h * 0.27, Graphics.FONT_TINY, WatchUi.loadResource(titles[_page]) as String, CENTER);
+        dc.drawText(w * TOP_X, h * 0.27, MONO ? Graphics.FONT_XTINY : Graphics.FONT_TINY, WatchUi.loadResource(titles[_page]) as String, CENTER);
         dc.drawText(x, h * 0.80, Graphics.FONT_XTINY, WatchUi.loadResource(Rez.Strings.EditHint) as String, CENTER);
         drawPageDots(dc, _page, MEDICAL_KEYS.size());
         new WatchUi.TextArea({
             :text => value.length() > 0 ? value : WatchUi.loadResource(Rez.Strings.NotSet) as String,
-            :color => value.length() > 0 ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY,
+            :color => value.length() > 0 || MONO ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY,
             :font => [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY],
             :justification => CENTER,
             :locX => w * 0.08,

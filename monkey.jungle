@@ -1,1 +1,7 @@
 project.manifest = manifest.xml
+
+# Black and white screens
+base.excludeAnnotations = mono
+instinct3solar45mm.excludeAnnotations = color
+instincte40mm.excludeAnnotations = color
+instincte45mm.excludeAnnotations = color

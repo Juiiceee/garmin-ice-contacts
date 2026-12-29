@@ -29,8 +29,9 @@
     <string id="NotSet">Non renseigné</string>
     <string id="Sos">Secours</string>
     <string id="Sos112">Urgences (Europe)</string>
-    <string id="Sos15">SAMU</string>
-    <string id="Sos17">Police</string>
-    <string id="Sos18">Pompiers</string>
-    <string id="Sos114">SMS / sourds</string>
+    <string id="Sos15">SAMU (France)</string>
+    <string id="Sos17">Police (France)</string>
+    <string id="Sos18">Pompiers (France)</string>
+    <string id="Sos114">SMS / sourds (France)</string>
+    <string id="ShortName">Contacts</string>
 </strings>

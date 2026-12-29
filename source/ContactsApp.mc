@@ -52,8 +52,8 @@ class MainMenu extends WatchUi.CustomMenu {
     function initialize() {
         var h = System.getDeviceSettings().screenHeight;
         CustomMenu.initialize((h * 0.23).toNumber(), Graphics.COLOR_BLACK, {
-            :title => new MenuTitle(WatchUi.loadResource(Rez.Strings.AppName) as String),
-            :titleItemHeight => (h * 0.27).toNumber()
+            :title => new MenuTitle(WatchUi.loadResource(MONO ? Rez.Strings.ShortName : Rez.Strings.AppName) as String),
+            :titleItemHeight => (h * (MONO ? 0.35 : 0.27)).toNumber()
         });
         refresh();
     }
@@ -92,7 +92,7 @@ class MenuTitle extends WatchUi.Drawable {
 
     function draw(dc as Graphics.Dc) as Void {
         clearBlack(dc);
-        dc.drawText(dc.getWidth() / 2, dc.getHeight() * 0.6, Graphics.FONT_TINY, _text, CENTER);
+        dc.drawText(dc.getWidth() * TOP_X, dc.getHeight() * 0.6, MONO ? Graphics.FONT_XTINY : Graphics.FONT_TINY, _text, CENTER);
     }
 }
 
@@ -114,8 +114,11 @@ class MainMenuItem extends WatchUi.CustomMenuItem {
     function draw(dc as Graphics.Dc) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
-        dc.setColor(Graphics.COLOR_WHITE, isFocused() ? 0x333333 : Graphics.COLOR_BLACK);
+        dc.setColor(Graphics.COLOR_WHITE, isFocused() && !MONO ? 0x333333 : Graphics.COLOR_BLACK);
         dc.clear();
+        if (MONO && isFocused()) {
+            dc.drawRectangle(0, 0, w, h);
+        }
         drawBadge(dc, w * 0.17, h / 2, w * 0.07, _letter, _color, Graphics.FONT_XTINY);
         var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         if (_phone.length() == 0) {
@@ -155,13 +158,15 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-// French emergency numbers; 112 works across the EU
+// 112 works across the EU; the other numbers are French, so only shown on watches in French
 function buildSosMenu() as WatchUi.Menu2 {
     var menu = new WatchUi.Menu2({:title => Rez.Strings.Sos});
     menu.addItem(new WatchUi.MenuItem("112", Rez.Strings.Sos112, null, null));
-    menu.addItem(new WatchUi.MenuItem("15", Rez.Strings.Sos15, null, null));
-    menu.addItem(new WatchUi.MenuItem("17", Rez.Strings.Sos17, null, null));
-    menu.addItem(new WatchUi.MenuItem("18", Rez.Strings.Sos18, null, null));
-    menu.addItem(new WatchUi.MenuItem("114", Rez.Strings.Sos114, null, null));
+    if (System.getDeviceSettings().systemLanguage == System.LANGUAGE_FRE) {
+        menu.addItem(new WatchUi.MenuItem("15", Rez.Strings.Sos15, null, null));
+        menu.addItem(new WatchUi.MenuItem("17", Rez.Strings.Sos17, null, null));
+        menu.addItem(new WatchUi.MenuItem("18", Rez.Strings.Sos18, null, null));
+        menu.addItem(new WatchUi.MenuItem("114", Rez.Strings.Sos114, null, null));
+    }
     return menu;
 }

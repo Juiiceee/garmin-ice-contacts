@@ -62,18 +62,29 @@ class KeypadView extends WatchUi.View {
 
     function onUpdate(dc as Graphics.Dc) as Void {
         clearBlack(dc);
-        dc.setAntiAlias(true);
+        smooth(dc);
         var text = formatPhone(digits);
-        dc.drawText(_w / 2, _h * 0.12, fitFont(dc, text, 0.62), text, CENTER);
+        if (MONO && text.length() > 9) {
+            // Two lines, left of the round window
+            dc.drawText(_w * TOP_X, _h * 0.13, Graphics.FONT_XTINY, text.substring(0, 9), CENTER);
+            dc.drawText(_w * TOP_X, _h * 0.26, Graphics.FONT_XTINY, text.substring(9, text.length()), CENTER);
+        } else {
+            dc.drawText(_w * TOP_X, _h * (MONO ? 0.2 : 0.12), fitFont(dc, text, MONO ? 0.5 : 0.62), text, CENTER);
+        }
         for (var i = 0; i < KEYS.size(); i++) {
             var box = keyBox(i);
             var color = i == KEY_OK ? 0x00AA55 : 0x555555;
+            var textColor = Graphics.COLOR_WHITE;
             if (i == _focus) {
                 color = 0x0055AA;
             }
+            if (MONO) {
+                color = i == _focus ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+                textColor = i == _focus ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+            }
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(box[0] + 2, box[1] + 2, box[2] - 4, box[3] - 4, _h * 0.03);
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(textColor, Graphics.COLOR_TRANSPARENT);
             var x = box[0] + box[2] / 2;
             var y = box[1] + box[3] / 2;
             if (i == KEY_DELETE) {
@@ -87,6 +98,11 @@ class KeypadView extends WatchUi.View {
 
     // [x, y, width, height]: a 3 x 4 grid, with OK below it
     private function keyBox(key as Number) as Array<Numeric> {
+        if (MONO) {
+            // Below the round window
+            return key == KEY_OK ? [_w * 0.3, _h * 0.85, _w * 0.4, _h * 0.13]
+                : [_w * (0.125 + 0.25 * (key % 3)), _h * (0.36 + 0.12 * (key / 3)), _w * 0.25, _h * 0.12];
+        }
         if (key == KEY_OK) {
             return [_w * 0.29, _h * 0.81, _w * 0.42, _h * 0.14];
         }

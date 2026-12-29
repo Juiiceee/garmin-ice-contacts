@@ -174,6 +174,11 @@ class QrView extends WatchUi.View {
         var cell = ((w < h ? w : h) * 0.70 / (QR_SIZE + 5)).toNumber();
         var left = (w - cell * QR_SIZE) / 2;
         var top = (h - cell * QR_SIZE) / 2;
+        if (MONO) {
+            // Away from the round window
+            left -= w / 10;
+            top += h / 10;
+        }
         var modules = _qr.modules;
         var size = QR_SIZE;
         for (var y = 0; y < size; y++) {
