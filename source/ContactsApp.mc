@@ -1,26 +1,38 @@
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.WatchUi;
 
 const MAX_CONTACTS = 5;
 
-function getField(field as String, slot as Number) as String {
-    var value = Properties.getValue(field + slot);
+function getField(key as String) as String {
+    var value = Properties.getValue(key);
     return value == null ? "" : value.toString();
 }
 
+// Slots (1 to MAX_CONTACTS) that hold a phone number
+function usedSlots() as Array<Number> {
+    var slots = [] as Array<Number>;
+    for (var slot = 1; slot <= MAX_CONTACTS; slot++) {
+        if (getField("phone" + slot).length() > 0) {
+            slots.add(slot);
+        }
+    }
+    return slots;
+}
+
 class ContactsApp extends Application.AppBase {
-    private var _list as ContactList?;
+    private var _list as MainMenu?;
 
     function initialize() {
         AppBase.initialize();
     }
 
     function getInitialView() {
-        var list = new ContactList();
+        var list = new MainMenu();
         _list = list;
-        return [list, new ContactListDelegate(list)];
+        return [list, new MainMenuDelegate(list)];
     }
 
     // Contacts edited on the phone while the app is open
@@ -33,12 +45,16 @@ class ContactsApp extends Application.AppBase {
     }
 }
 
-// Item ids are slot numbers (1 to MAX_CONTACTS). A slot without a phone number is free.
-class ContactList extends WatchUi.Menu2 {
+// Contact items use their slot number as id, the others a symbol
+class MainMenu extends WatchUi.CustomMenu {
     private var _count as Number = 0;
 
     function initialize() {
-        Menu2.initialize({:title => Rez.Strings.AppName});
+        var h = System.getDeviceSettings().screenHeight;
+        CustomMenu.initialize((h * 0.23).toNumber(), Graphics.COLOR_BLACK, {
+            :title => new MenuTitle(WatchUi.loadResource(Rez.Strings.AppName) as String),
+            :titleItemHeight => (h * 0.27).toNumber()
+        });
         refresh();
     }
 
@@ -47,168 +63,105 @@ class ContactList extends WatchUi.Menu2 {
             _count--;
             deleteItem(_count);
         }
-        var freeSlot = 0;
-        for (var slot = 1; slot <= MAX_CONTACTS; slot++) {
-            var name = getField("name", slot);
-            var phone = getField("phone", slot);
-            if (phone.length() > 0) {
-                addItem(new WatchUi.MenuItem(name.length() > 0 ? name : phone, phone, slot, null));
-                _count++;
-            } else if (freeSlot == 0) {
-                freeSlot = slot;
-            }
+        var slots = usedSlots();
+        for (var i = 0; i < slots.size(); i++) {
+            var slot = slots[i];
+            var name = getField("name" + slot);
+            add(slot, name, getField("phone" + slot), initial(name), slotColor(slot));
         }
-        if (freeSlot > 0) {
-            addItem(new WatchUi.MenuItem(Rez.Strings.Add, null, freeSlot, null));
-            _count++;
+        if (slots.size() < MAX_CONTACTS) {
+            add(:addContact, WatchUi.loadResource(Rez.Strings.Add) as String, "", "+", 0x00AA55);
         }
+        add(:medical, WatchUi.loadResource(Rez.Strings.Medical) as String, "", null, Graphics.COLOR_RED);
+        add(:sos, WatchUi.loadResource(Rez.Strings.Sos) as String, "", "!", Graphics.COLOR_RED);
+    }
+
+    private function add(id, label as String, phone as String, letter as String?, color as Number) as Void {
+        addItem(new MainMenuItem(id, label, phone, letter, color));
+        _count++;
     }
 }
 
-class ContactListDelegate extends WatchUi.Menu2InputDelegate {
-    private var _list as ContactList;
+class MenuTitle extends WatchUi.Drawable {
+    private var _text as String;
 
-    function initialize(list as ContactList) {
-        Menu2InputDelegate.initialize();
-        _list = list;
+    function initialize(text as String) {
+        Drawable.initialize({});
+        _text = text;
     }
 
-    function onSelect(item as WatchUi.MenuItem) as Void {
-        var slot = item.getId() as Number;
-        if (getField("phone", slot).length() > 0) {
-            WatchUi.pushView(new ContactView(slot), new ContactDelegate(slot, _list), WatchUi.SLIDE_LEFT);
-        } else {
-            WatchUi.pushView(new EditMenu(slot), new EditDelegate(slot, _list), WatchUi.SLIDE_LEFT);
-        }
+    function draw(dc as Graphics.Dc) as Void {
+        clearBlack(dc);
+        dc.drawText(dc.getWidth() / 2, dc.getHeight() * 0.6, Graphics.FONT_TINY, _text, CENTER);
     }
 }
 
-class ContactView extends WatchUi.View {
-    private var _slot as Number;
+// Badge, name and full phone number (a standard icon item cuts the number)
+class MainMenuItem extends WatchUi.CustomMenuItem {
+    private var _label as String;
+    private var _phone as String;
+    private var _letter as String?;
+    private var _color as Number;
 
-    function initialize(slot as Number) {
-        View.initialize();
-        _slot = slot;
+    function initialize(id, label as String, phone as String, letter as String?, color as Number) {
+        CustomMenuItem.initialize(id, {});
+        _label = label;
+        _phone = phone;
+        _letter = letter;
+        _color = color;
     }
 
-    function onUpdate(dc as Graphics.Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+    function draw(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        dc.setColor(Graphics.COLOR_WHITE, isFocused() ? 0x333333 : Graphics.COLOR_BLACK);
         dc.clear();
-        var name = getField("name", _slot);
-        var phone = getField("phone", _slot);
-        var hint = WatchUi.loadResource(Rez.Strings.EditHint) as String;
-        var x = dc.getWidth() / 2;
-        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        // Round screens are narrower near the top, hence the smaller width for the name
-        dc.drawText(x, dc.getHeight() * 0.28, fitFont(dc, name, 0.70), name, center);
-        dc.drawText(x, dc.getHeight() * 0.52, fitFont(dc, phone, 0.92), phone, center);
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, dc.getHeight() * 0.80, Graphics.FONT_XTINY, hint, center);
-    }
-
-    // Largest font that fits in the given share of the screen width
-    private function fitFont(dc as Graphics.Dc, text as String, share as Float) as Graphics.FontDefinition {
-        var fonts = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY] as Array<Graphics.FontDefinition>;
-        for (var i = 0; i < fonts.size(); i++) {
-            if (dc.getTextWidthInPixels(text, fonts[i]) <= dc.getWidth() * share) {
-                return fonts[i];
-            }
-        }
-        return Graphics.FONT_XTINY;
-    }
-}
-
-class ContactDelegate extends WatchUi.BehaviorDelegate {
-    private var _slot as Number;
-    private var _list as ContactList;
-
-    function initialize(slot as Number, list as ContactList) {
-        BehaviorDelegate.initialize();
-        _slot = slot;
-        _list = list;
-    }
-
-    // START button or tap. The edit menu replaces this screen, so back returns to the list.
-    function onSelect() as Boolean {
-        WatchUi.switchToView(new EditMenu(_slot), new EditDelegate(_slot, _list), WatchUi.SLIDE_LEFT);
-        return true;
-    }
-}
-
-class EditMenu extends WatchUi.Menu2 {
-    function initialize(slot as Number) {
-        Menu2.initialize({:title => Rez.Strings.Edit});
-        addItem(new WatchUi.MenuItem(Rez.Strings.Name, getField("name", slot), "name", null));
-        addItem(new WatchUi.MenuItem(Rez.Strings.Phone, getField("phone", slot), "phone", null));
-        if (getField("phone", slot).length() > 0) {
-            addItem(new WatchUi.MenuItem(Rez.Strings.Delete, null, "delete", null));
-        }
-    }
-}
-
-class EditDelegate extends WatchUi.Menu2InputDelegate {
-    private var _slot as Number;
-    private var _list as ContactList;
-
-    function initialize(slot as Number, list as ContactList) {
-        Menu2InputDelegate.initialize();
-        _slot = slot;
-        _list = list;
-    }
-
-    function onSelect(item as WatchUi.MenuItem) as Void {
-        var field = item.getId() as String;
-        if (field.equals("delete")) {
-            var menu = new WatchUi.Menu2({:title => Rez.Strings.DeleteConfirm});
-            menu.addItem(new WatchUi.MenuItem(Rez.Strings.No, null, false, null));
-            menu.addItem(new WatchUi.MenuItem(Rez.Strings.Yes, null, true, null));
-            WatchUi.pushView(menu, new DeleteDelegate(_slot, _list), WatchUi.SLIDE_LEFT);
+        drawBadge(dc, w * 0.17, h / 2, w * 0.07, _letter, _color, Graphics.FONT_XTINY);
+        var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        if (_phone.length() == 0) {
+            dc.drawText(w * 0.27, h / 2, fitFont(dc, _label, 0.62), _label, left);
+        } else if (_label.length() == 0) {
+            dc.drawText(w * 0.27, h / 2, fitFont(dc, _phone, 0.62), _phone, left);
         } else {
-            WatchUi.pushView(new WatchUi.TextPicker(getField(field, _slot)),
-                new FieldDelegate(field, _slot, item, _list), WatchUi.SLIDE_LEFT);
+            dc.drawText(w * 0.27, h * 0.29, dc.getTextWidthInPixels(_label, Graphics.FONT_TINY) <= w * 0.62 ? Graphics.FONT_TINY : Graphics.FONT_XTINY, _label, left);
+            dc.drawText(w * 0.27, h * 0.71, dc.getTextWidthInPixels(_phone, Graphics.FONT_TINY) <= w * 0.62 ? Graphics.FONT_TINY : Graphics.FONT_XTINY, _phone, left);
         }
     }
 }
 
-class FieldDelegate extends WatchUi.TextPickerDelegate {
-    private var _field as String;
-    private var _slot as Number;
-    private var _item as WatchUi.MenuItem;
-    private var _list as ContactList;
+class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
+    private var _list as MainMenu;
 
-    function initialize(field as String, slot as Number, item as WatchUi.MenuItem, list as ContactList) {
-        TextPickerDelegate.initialize();
-        _field = field;
-        _slot = slot;
-        _item = item;
-        _list = list;
-    }
-
-    function onTextEntered(text as String, changed as Boolean) as Boolean {
-        Properties.setValue(_field + _slot, text);
-        _item.setSubLabel(text);
-        _list.refresh();
-        return true;
-    }
-}
-
-class DeleteDelegate extends WatchUi.Menu2InputDelegate {
-    private var _slot as Number;
-    private var _list as ContactList;
-
-    function initialize(slot as Number, list as ContactList) {
+    function initialize(list as MainMenu) {
         Menu2InputDelegate.initialize();
-        _slot = slot;
         _list = list;
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
-        WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
-        if (item.getId() as Boolean) {
-            Properties.setValue("name" + _slot, "");
-            Properties.setValue("phone" + _slot, "");
-            _list.refresh();
-            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        var id = item.getId();
+        if (id == :medical) {
+            WatchUi.pushView(new MedicalView(0), new MedicalDelegate(0), WatchUi.SLIDE_LEFT);
+        } else if (id == :sos) {
+            WatchUi.pushView(buildSosMenu(), new WatchUi.Menu2InputDelegate(), WatchUi.SLIDE_LEFT);
+        } else if (id == :addContact) {
+            var slot = 1;
+            while (getField("phone" + slot).length() > 0) {
+                slot++;
+            }
+            WatchUi.pushView(new OptionsMenu(slot), new OptionsDelegate(slot, _list), WatchUi.SLIDE_LEFT);
+        } else {
+            WatchUi.pushView(new ContactView(id as Number), new ContactDelegate(id as Number, _list), WatchUi.SLIDE_LEFT);
         }
     }
+}
+
+// French emergency numbers; 112 works across the EU
+function buildSosMenu() as WatchUi.Menu2 {
+    var menu = new WatchUi.Menu2({:title => Rez.Strings.Sos});
+    menu.addItem(new WatchUi.MenuItem("112", Rez.Strings.Sos112, null, null));
+    menu.addItem(new WatchUi.MenuItem("15", Rez.Strings.Sos15, null, null));
+    menu.addItem(new WatchUi.MenuItem("17", Rez.Strings.Sos17, null, null));
+    menu.addItem(new WatchUi.MenuItem("18", Rez.Strings.Sos18, null, null));
+    menu.addItem(new WatchUi.MenuItem("114", Rez.Strings.Sos114, null, null));
+    return menu;
 }

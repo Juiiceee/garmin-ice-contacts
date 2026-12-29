@@ -1,0 +1,59 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+// Colors that exist on 64-color screens too
+function slotColor(slot as Number) as Number {
+    return [0x0055AA, 0xAA00AA, 0x00AA55, 0xFF5500, 0x5500AA][slot - 1];
+}
+
+function initial(name as String) as String {
+    return name.length() > 0 ? (name.substring(0, 1) as String).toUpper() : "?";
+}
+
+// Largest font that fits in the given share of the screen width
+function fitFont(dc as Graphics.Dc, text as String, share as Float) as Graphics.FontDefinition {
+    var fonts = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY] as Array<Graphics.FontDefinition>;
+    for (var i = 0; i < fonts.size(); i++) {
+        if (dc.getTextWidthInPixels(text, fonts[i]) <= dc.getWidth() * share) {
+            return fonts[i];
+        }
+    }
+    return Graphics.FONT_XTINY;
+}
+
+// Colored disc with a letter, or a medical cross when the letter is null
+function drawBadge(dc as Graphics.Dc, x as Numeric, y as Numeric, radius as Numeric, letter as String?,
+        color as Number, font as Graphics.FontDefinition) as Void {
+    dc.setAntiAlias(true);
+    dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+    dc.fillCircle(x, y, radius);
+    dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+    if (letter != null) {
+        dc.drawText(x, y, font, letter, CENTER);
+    } else {
+        var arm = radius * 0.6;
+        var thick = radius * 0.4;
+        dc.fillRectangle(x - arm, y - thick / 2, arm * 2, thick);
+        dc.fillRectangle(x - thick / 2, y - arm, thick, arm * 2);
+    }
+}
+
+function drawPageDots(dc as Graphics.Dc, page as Number, count as Number) as Void {
+    if (count < 2) {
+        return;
+    }
+    var gap = dc.getWidth() * 0.05;
+    var x = dc.getWidth() / 2 - gap * (count - 1) / 2;
+    for (var i = 0; i < count; i++) {
+        dc.setColor(i == page ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + i * gap, dc.getHeight() * 0.92, dc.getWidth() * 0.012 + 1);
+    }
+}
+
+function clearBlack(dc as Graphics.Dc) as Void {
+    dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+    dc.clear();
+}

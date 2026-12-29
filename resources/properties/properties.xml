@@ -10,4 +10,7 @@
     <property id="phone4" type="string"></property>
     <property id="name5" type="string"></property>
     <property id="phone5" type="string"></property>
+    <property id="blood" type="string"></property>
+    <property id="allergies" type="string"></property>
+    <property id="treatment" type="string"></property>
 </properties>

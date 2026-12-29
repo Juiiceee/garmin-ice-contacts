@@ -29,4 +29,13 @@
     <setting propertyKey="@Properties.phone5" title="@Strings.Phone5">
         <settingConfig type="alphaNumeric"/>
     </setting>
+    <setting propertyKey="@Properties.blood" title="@Strings.Blood">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.allergies" title="@Strings.Allergies">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.treatment" title="@Strings.Treatment">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
 </settings>

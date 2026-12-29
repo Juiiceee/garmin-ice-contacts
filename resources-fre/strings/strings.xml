@@ -10,8 +10,7 @@
     <string id="Phone4">Contact 4 - numéro</string>
     <string id="Name5">Contact 5 - nom</string>
     <string id="Phone5">Contact 5 - numéro</string>
-    <string id="Add">+ Ajouter</string>
-    <string id="Edit">Modifier</string>
+    <string id="Add">Ajouter</string>
     <string id="EditHint">Appuyer pour modifier</string>
     <string id="Name">Nom</string>
     <string id="Phone">Numéro</string>
@@ -19,4 +18,19 @@
     <string id="DeleteConfirm">Supprimer ?</string>
     <string id="No">Non</string>
     <string id="Yes">Oui</string>
+    <string id="Options">Options</string>
+    <string id="OptionsHint">Appuyer : options</string>
+    <string id="QrCode">QR code</string>
+    <string id="QrHint">Scanner pour appeler</string>
+    <string id="Medical">Fiche médicale</string>
+    <string id="Blood">Groupe sanguin</string>
+    <string id="Allergies">Allergies</string>
+    <string id="Treatment">Traitements</string>
+    <string id="NotSet">Non renseigné</string>
+    <string id="Sos">Secours</string>
+    <string id="Sos112">Urgences (Europe)</string>
+    <string id="Sos15">SAMU</string>
+    <string id="Sos17">Police</string>
+    <string id="Sos18">Pompiers</string>
+    <string id="Sos114">SMS / sourds</string>
 </strings>

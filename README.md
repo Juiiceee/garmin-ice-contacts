@@ -2,8 +2,11 @@
 
 App Garmin Connect IQ qui affiche les numéros de tes contacts d'urgence sur la montre, sans téléphone ni Internet.
 
-- Jusqu'à 5 contacts
-- Ajout, modification et suppression directement sur la montre
+- Jusqu'à 5 contacts, avec une couleur et une initiale chacun
+- QR code pour appeler le numéro depuis un téléphone
+- Fiche médicale : groupe sanguin, allergies, traitements
+- Numéros de secours : 112, 15, 17, 18, 114
+- Ajout, modification et suppression directement sur la montre, avec un pavé numérique
 - Français et anglais
 
 Testée dans le simulateur pour la Forerunner 165 Music.
