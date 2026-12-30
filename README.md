@@ -6,7 +6,7 @@
 
 **Your emergency contacts' phone numbers, on your Garmin watch. No phone or internet needed.**
 
-[Video](store/demo.mp4) · [Features](#features) · [Build](#build) · [Privacy](store/privacy-policy.md) · [Français](#français)
+[Connect IQ Store](https://apps.garmin.com/en-US/apps/71c364e5-a365-497e-8fd2-36e87fb95398) · [Video](store/demo.mp4) · [Features](#features) · [Build](#build) · [Privacy](store/privacy-policy.md) · [Français](#français)
 
 [![ICE Numbers demo](store/images/demo.gif)](store/demo.mp4)
 
@@ -47,7 +47,7 @@ The main screens were checked in the simulator on the Forerunner 165 Music, Fore
 
 ## Install
 
-Coming soon to the Connect IQ Store. Until then, build it yourself.
+Get it from the [Connect IQ Store](https://apps.garmin.com/en-US/apps/71c364e5-a365-497e-8fd2-36e87fb95398), or build it yourself.
 
 ## Build
 
@@ -69,6 +69,8 @@ Replace `fr165m` with your watch's ID from `manifest.xml`, then copy `bin/contac
 - QR code à scanner avec un téléphone pour appeler
 - Fiche médicale : groupe sanguin, allergies, traitements
 - Numéros de secours : 112, 15, 17, 18 et 114
+
+[Installer depuis le Connect IQ Store](https://apps.garmin.com/fr-FR/apps/71c364e5-a365-497e-8fd2-36e87fb95398)
 
 L'app ne passe pas d'appel, n'alerte pas les secours et n'est pas un dispositif médical. Voir la [politique de confidentialité](store/privacy-policy.md).
 
