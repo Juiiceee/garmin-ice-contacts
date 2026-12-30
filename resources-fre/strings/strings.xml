@@ -34,4 +34,5 @@
     <string id="Sos18">Pompiers (France)</string>
     <string id="Sos114">SMS / sourds (France)</string>
     <string id="ShortName">Contacts</string>
+    <string id="Glance" scope="glance">Contacts\nd\'urgence</string>
 </strings>

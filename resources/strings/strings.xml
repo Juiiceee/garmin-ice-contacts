@@ -34,4 +34,5 @@
     <string id="Sos18">Fire (France)</string>
     <string id="Sos114">Text / deaf (France)</string>
     <string id="ShortName">Contacts</string>
+    <string id="Glance" scope="glance">Emergency\ncontacts</string>
 </strings>

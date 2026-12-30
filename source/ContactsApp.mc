@@ -35,6 +35,11 @@ class ContactsApp extends Application.AppBase {
         return [list, new MainMenuDelegate(list)];
     }
 
+    (:glance)
+    function getGlanceView() {
+        return [new ContactsGlance()];
+    }
+
     // Contacts edited on the phone while the app is open
     function onSettingsChanged() as Void {
         var list = _list;
